@@ -9,6 +9,8 @@ nav_order: 2
 dropdown: true
 sitemap: false # the parent never navigates, so keep the stub out of the sitemap
 children:
+  - title: CADTests
+    permalink: https://dimitrismallis.github.io/cadtests/
   - title: MiCADangelo
     permalink: https://cvi2snt.github.io/micadangelo/
   - title: CAD-Assistant
