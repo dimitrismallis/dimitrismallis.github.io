@@ -53,3 +53,46 @@ html[data-theme="dark"] {
     width: 38%;
   }
 }
+
+// Google Scholar totals under the About-page photo (_layouts/about.liquid).
+.scholar-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.5rem 0.4rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  color: var(--global-text-color);
+  text-align: center;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    text-decoration: none;
+  }
+}
+
+.scholar-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.4rem;
+}
+
+.scholar-stat-value {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--global-theme-color);
+}
+
+.scholar-stat-label {
+  font-size: 0.75rem;
+  color: var(--global-text-color-light);
+}
+
+.scholar-stats-source {
+  flex-basis: 100%;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--global-text-color-light);
+}

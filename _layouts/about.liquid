@@ -35,6 +35,36 @@ layout: default
         {% if page.profile.more_info %}
           <div class="more-info">{{ page.profile.more_info }}</div>
         {% endif %}
+        <!-- LOCAL ADDITION (not upstream): Google Scholar totals under the photo,
+             from the `profile` block bin/update_scholar_citations.py writes. -->
+        {% assign scholar = site.data.citations.profile %}
+        {% if scholar and scholar.citations %}
+          <a
+            class="scholar-stats"
+            href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Google Scholar, updated {{ site.data.citations.metadata.last_updated }}"
+          >
+            <span class="scholar-stat">
+              <span class="scholar-stat-value">{{ scholar.citations }}</span>
+              <span class="scholar-stat-label">citations</span>
+            </span>
+            {% if scholar.h_index %}
+              <span class="scholar-stat">
+                <span class="scholar-stat-value">{{ scholar.h_index }}</span>
+                <span class="scholar-stat-label">h-index</span>
+              </span>
+            {% endif %}
+            {% if scholar.i10_index %}
+              <span class="scholar-stat">
+                <span class="scholar-stat-value">{{ scholar.i10_index }}</span>
+                <span class="scholar-stat-label">i10-index</span>
+              </span>
+            {% endif %}
+            <span class="scholar-stats-source"><i class="ai ai-google-scholar"></i> Google Scholar</span>
+          </a>
+        {% endif %}
       </div>
     {% endif %}
 

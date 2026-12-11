@@ -36,10 +36,12 @@ jobs:
         with:
           python-version: "3.13"
 
-      # Google throttles GitHub's runner IPs, so most scrapes fail (about 1 in 8
-      # succeeded in Aug-Sep 2026). The last successful scrape is carried between runs
-      # in the Actions cache; otherwise every failed day rebuilt from the committed
-      # copy and the site snapped back to those older counts.
+      # Counts come from SerpApi's Google Scholar Author API (secret SERPAPI_KEY): one
+      # search per run, well inside the free plan's 250 a month. Scraping Scholar
+      # directly failed most days, because Google throttles GitHub's runner IPs (about
+      # 1 in 5 succeeded in Oct-Dec 2026). The last successful fetch is still carried
+      # between runs in the Actions cache, so a failed day (SerpApi down, quota used
+      # up) keeps those counts rather than snapping back to the committed copy.
       - name: Restore last Scholar counts 🗄️
         uses: actions/cache/restore@v4
         with:
@@ -55,7 +57,11 @@ jobs:
       # counts rather than rendering every badge as zero.
       - name: Refresh Scholar citations 🎓
         id: scholar
+        # Pull requests never deploy, so they skip the fetch rather than spend a search.
+        if: github.event_name != 'pull_request'
         continue-on-error: true
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: |
           cached=.scholar-cache/citations.yml
           if [ -f "$cached" ] && [[ "$(grep -m1 last_updated "$cached")" > "$(grep -m1 last_updated _data/citations.yml)" ]]; then
@@ -70,7 +76,7 @@ jobs:
       - name: Stash Scholar counts 🗄️
         run: |
           mkdir -p .scholar-cache && cp _data/citations.yml .scholar-cache/
-          if [ "${{ steps.scholar.outcome }}" != "success" ]; then
+          if [ "${{ steps.scholar.outcome }}" = "failure" ]; then
             echo "::warning::Scholar refresh failed; building with counts from $(grep -m1 last_updated _data/citations.yml | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}')"
           fi
       - name: Save Scholar counts 🗄️
