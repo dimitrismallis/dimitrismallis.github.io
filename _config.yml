@@ -94,7 +94,7 @@ al_folio:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false # footer sits at the end of the page (light, with a divider) instead of a fixed dark bar
 search_enabled: false # command-K site search (ninja-keys) not needed
 socials_in_search: false # moot with search_enabled: false
 posts_in_search: false # moot with search_enabled: false
