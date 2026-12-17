@@ -295,3 +295,17 @@ footer.sticky-bottom {
     color: var(--global-text-color-light);
   }
 }
+
+// Hugging Face profile icon (_data/socials.yml, custom `huggingface` entry). The
+// logo is a mask filled with currentColor, so the theme's `a i::before { color }`
+// rules (navbar and contact buttons, hover included) colour it like the font icons.
+.hf-social-icon::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: url("/assets/img/huggingface.svg") center / contain no-repeat;
+  mask: url("/assets/img/huggingface.svg") center / contain no-repeat;
+}

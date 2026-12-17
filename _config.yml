@@ -108,9 +108,9 @@ max_width: 800px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head (link previews on LinkedIn, X, Slack, WhatsApp)
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: /assets/img/og-image.jpg # The site-wide (default for all links) Open Graph preview image: a 600x600 crop of profile.jpg, small enough for WhatsApp
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -468,7 +468,7 @@ lazy_loading_images: true # enables lazy loading of images (recommended)
 # Optional Features
 # -----------------------------------------------------------------------------
 
-enable_google_verification: false # enables google site verification
+enable_google_verification: true # enables google site verification
 enable_bing_verification: false # enables bing site verification
 enable_cookie_consent: false # enables GDPR-compliant cookie consent dialog (https://github.com/orestbida/cookieconsent)
 enable_masonry: true # enables automatic project cards arrangement

@@ -8,4 +8,11 @@
 email: malldimi1@gmail.com
 scholar_userid: Gfc5ZXoAAAAJ
 github_username: dimitrismallis
+# Custom entry: jekyll-socials has no built-in Hugging Face icon. `logo` is a CSS
+# class, drawn in _sass/_custom.scss (.hf-social-icon) from assets/img/huggingface.svg
+# (Simple Icons, CC0), so it takes the same colours and hover as the font icons.
+huggingface:
+  url: https://huggingface.co/dimitrismallis
+  title: Hugging Face
+  logo: hf-social-icon
 linkedin_username: dimitrismallis
