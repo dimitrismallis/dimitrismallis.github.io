@@ -1,0 +1,26 @@
+<!-- LOCAL ADDITION (not upstream): one Hugging Face dataset card, sized and coloured
+     like the GitHub pin cards next to it. `dataset` is an entry of
+     site.data.repositories.hf_datasets; assets/js/hf-datasets.js fills the stats row. -->
+{% assign hf_name = include.dataset.id | split: '/' | last %}
+<div class="repo hf-repo p-2">
+  <a
+    class="hf-card"
+    href="https://huggingface.co/datasets/{{ include.dataset.id }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    data-hf-dataset="{{ include.dataset.id }}"
+    title="{{ include.dataset.id }} on Hugging Face"
+  >
+    <span class="hf-card-title">
+      <span class="hf-card-icon" aria-hidden="true">🤗</span>
+      <span class="hf-card-name">{{ include.dataset.title | default: hf_name }}</span>
+    </span>
+    <span class="hf-card-desc">{{ include.dataset.description }}</span>
+    <span class="hf-card-stats" hidden>
+      <span class="hf-card-stat" data-hf-stat="downloads"><i class="fa-solid fa-download"></i> <span></span></span>
+      <span class="hf-card-stat" data-hf-stat="likes"><i class="fa-regular fa-heart"></i> <span></span></span>
+      <span class="hf-card-stat" data-hf-stat="license"><i class="fa-solid fa-scale-balanced"></i> <span></span></span>
+      <span class="hf-card-stat" data-hf-stat="gated" title="Access needs a signed licence"><i class="fa-solid fa-lock"></i> <span></span></span>
+    </span>
+  </a>
+</div>

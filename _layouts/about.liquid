@@ -94,18 +94,33 @@ layout: default
       {% include selected_papers.liquid %}
     {% endif %}
 
-    <!-- Open source projects. LOCAL ADDITION (not upstream): the repo cards have to
+    <!-- GitHub projects. LOCAL ADDITION (not upstream): the repo cards have to
          come after selected publications, and page content renders above News, so
          this cannot live in _pages/about.md. Driven by _data/repositories.yml. -->
     {% if site.data.repositories.github_repos %}
       <h2>
-        <a href="https://github.com/{{ site.github_username }}" style="color: inherit">Open Source Projects</a>
+        <a href="https://github.com/{{ site.github_username }}" style="color: inherit">GitHub Projects</a>
       </h2>
       <div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
         {% for repo in site.data.repositories.github_repos %}
           {% include repository/repo.liquid repository=repo %}
         {% endfor %}
       </div>
+    {% endif %}
+
+    <!-- Hugging Face datasets. LOCAL ADDITION (not upstream): cards built in
+         _includes/hf_dataset.liquid from _data/repositories.yml (hf_datasets), with
+         live stats from assets/js/hf-datasets.js. -->
+    {% if site.data.repositories.hf_datasets %}
+      <h2 class="hf-datasets-heading">
+        <a href="https://huggingface.co/dimitrismallis" style="color: inherit">Datasets</a>
+      </h2>
+      <div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
+        {% for dataset in site.data.repositories.hf_datasets %}
+          {% include hf_dataset.liquid dataset=dataset %}
+        {% endfor %}
+      </div>
+      <script defer src="{{ '/assets/js/hf-datasets.js' | relative_url }}"></script>
     {% endif %}
 
     <!-- Social -->

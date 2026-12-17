@@ -96,3 +96,130 @@ html[data-theme="dark"] {
   font-size: 0.7rem;
   color: var(--global-text-color-light);
 }
+
+// ---------------------------------------------------------------------------
+// The Datasets heading follows the GitHub cards directly, which end with only
+// their own p-2 padding; give it the room a section break needs.
+.hf-datasets-heading {
+  margin-top: 2.5rem;
+}
+
+// Hugging Face dataset cards (_includes/hf_dataset.liquid). Drawn to match the
+// GitHub pin cards beside them: those are 400x140 SVGs scaled to the column, so
+// this card keeps the same aspect ratio and sizes its type in container units
+// (1px of the SVG = 0.25cqw), with the same colours in both themes.
+// ---------------------------------------------------------------------------
+
+.hf-repo {
+  // The query container is the wrapper, not the card: cqw resolves against the
+  // container's content box, and the wrapper's content box is the card's full width.
+  container-type: inline-size;
+  width: 100%;
+  max-width: 416px; // 400px card + p-2 padding, like the pin images at full size
+
+  // Two to a row from md up, as the gem does for `.repo`, which this rule would
+  // otherwise override (the 800px max_width keeps half a row under 416px).
+  @media (min-width: 768px) {
+    max-width: 50%;
+  }
+}
+
+.hf-card {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 400 / 140;
+  padding: 0 6.25cqw;
+  border: 1px solid #e4e2e2;
+  border-radius: 4.5px;
+  background: #fffefe;
+  font-family: "Segoe UI", Ubuntu, sans-serif;
+  text-align: left;
+  overflow: hidden;
+
+  &:hover {
+    text-decoration: none;
+    border-color: #ff9d00;
+
+    .hf-card-name {
+      text-decoration: underline;
+    }
+  }
+}
+
+// The theme gives every span the body text colour (`span { color: ... }`), so the
+// inner spans must inherit explicitly or the title and stats colours never show.
+.hf-card-name,
+.hf-card-icon,
+.hf-card-stat,
+.hf-card-stat span {
+  color: inherit;
+}
+
+// Title in Hugging Face orange rather than the GitHub cards' blue: still reads as
+// a link, and tells the two kinds of card apart. Dark enough on white for its size.
+.hf-card-title {
+  display: flex;
+  align-items: center;
+  gap: 2.25cqw;
+  margin-top: 5cqw;
+  font-size: 4.5cqw;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #d35400;
+}
+
+.hf-card-icon {
+  font-size: 4.25cqw;
+}
+
+.hf-card-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hf-card-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-top: 1.5cqw;
+  font-size: 3.25cqw;
+  line-height: 1.2;
+  color: #434d58;
+  overflow: hidden;
+}
+
+.hf-card-stats {
+  display: flex;
+  gap: 6cqw;
+  margin-top: auto;
+  margin-bottom: 4.75cqw;
+  font-size: 3cqw;
+  color: #434d58;
+
+  &[hidden] {
+    display: none;
+  }
+
+  // Icons in the title colour, as the GitHub cards colour their star and fork icons.
+  i {
+    margin-right: 0.75cqw;
+    color: #d35400;
+  }
+}
+
+html[data-theme="dark"] {
+  .hf-card {
+    background: #151515;
+  }
+
+  .hf-card-title,
+  .hf-card-stats i {
+    color: #ffb020;
+  }
+
+  .hf-card-desc,
+  .hf-card-stats {
+    color: #9f9f9f;
+  }
+}

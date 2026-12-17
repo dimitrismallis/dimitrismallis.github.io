@@ -10,4 +10,26 @@ github_repos:
   - dimitrismallis/UnsupervisedLandmarks
   - cvi2snt/CPTSketchGraphs
 
+# Hugging Face dataset cards, shown on the About page after the GitHub cards
+# (_layouts/about.liquid, _includes/hf_dataset.liquid). `id` is the Hub repo id;
+# `description` is written here because the Hub's own is the raw README text.
+# Downloads, likes and licence are read live from the Hub API in the browser
+# (assets/js/hf-datasets.js); without them the card still shows name and description.
+hf_datasets:
+  - id: dimitrismallis/CADTestBench
+    description: "[NeurIPS 2026] Test-based Text-to-CAD benchmark: 400 prompts, each checked by executable CADTests."
+  - id: filapro/cad-recode-v1.5
+    title: CAD-Recode v1.5
+    description: "[ICCV 2025] CAD-Recode v1.5: ~1M CadQuery programs for reverse engineering CAD from point clouds."
+  - id: filapro/cad-recode
+    title: CAD-Recode
+    description: "[ICCV 2025] The original CAD-Recode release: ~1M CadQuery Python programs paired with CAD models."
+  - id: CVI2-UniLU/CPTSketchGraphs
+    description: "[BMVC 2024] 82M constraint-preserving transformations of SketchGraphs CAD sketches, from DAVINCI."
+  - id: CVI2-UniLU/CC3D
+    description: "28,585 CAD models paired with realistic 3D scans of the same objects."
+  - id: CVI2-UniLU/CC3D-Ops
+    description: "CC3D with construction history: each B-Rep face labelled with its CAD operation type and step."
+  - id: CVI2-UniLU/CC3D-PSE
+    description: "CC3D scans paired with the parametric sharp edges of each CAD model."
 

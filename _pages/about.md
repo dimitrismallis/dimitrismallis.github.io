@@ -36,5 +36,5 @@ During my PhD, I concentrated on learning with minimal manual supervision throug
 
 Currently my focus is on 3D vision and its application towards accelerating parametric Computer-Aided Design (CAD). I am particularly interested in automated reverse engineering of 2D/3D CAD models as well as Multimodal Large Language Models (MLLMs) for AI-assisted design. I also lead [Morfis](https://morfisai.github.io/), an SnT project focused on AI-assisted physical product customization.
 
-<!-- The Open Source Projects section is rendered by _layouts/about.liquid, after
+<!-- The GitHub Projects section is rendered by _layouts/about.liquid, after
      selected publications -- page content always renders above News. -->
